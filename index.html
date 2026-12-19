@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="only light">
+<meta name="format-detection" content="telephone=no">
+<title>Түстердің қазақша атаулары</title>
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body class="light">
+
+<div id="testbar" hidden>Тестовый режим: в config.js не указан адрес Google-скрипта, ответы сохраняются только в этом браузере.</div>
+
+<main>
+
+<section id="s-loading" class="screen card">
+  <p class="muted">Жүктелуде…</p>
+</section>
+
+<section id="s-closed" class="screen card" hidden>
+  <h1>Сауалнама жабылды</h1>
+  <p>Қазір жауап қабылданбайды. Қатысқыңыз келгеніне рахмет!</p>
+</section>
+
+<section id="s-done-before" class="screen card" hidden>
+  <h1>Рахмет!</h1>
+  <p>Сіз бұл сауалнаманы осы құрылғыдан толтырып қойғансыз.</p>
+</section>
+
+<section id="s-welcome" class="screen card" hidden>
+  <h1>Түстердің қазақша атаулары</h1>
+  <p>Сәлеметсіз бе!</p>
+  <p>Бұл — Қазақстан-Британ техникалық университетінің (ҚБТУ) ғылыми зерттеуі. Біз қазақ тілінде түстердің қалай аталатынын зерттеп жатырмыз.</p>
+  <p>Экранда түстер бір-бірден көрсетіледі (барлығы <span id="n-colors">43</span> түс). Әр түсті қазақ тілінде қалай атайтыныңызды жазыңыз. Дұрыс немесе бұрыс жауап жоқ: бізге сіздің өз атауыңыз маңызды.</p>
+  <ul>
+    <li>Сауалнама шамамен 7–10 минут алады.</li>
+    <li>Зерттеуге 18 жасқа толғандар қатыса алады.</li>
+    <li>Қатысу ерікті әрі анонимді: аты-жөніңіз бен байланыс деректеріңіз сұралмайды.</li>
+    <li>Сауалнаманы кез келген уақытта тоқтатуға болады.</li>
+    <li>Жауаптар тек ғылыми мақсатта, жалпылама түрде пайдаланылады.</li>
+  </ul>
+  <p id="contact-line" hidden>Сұрақтарыңыз болса: <span id="contact"></span></p>
+  <label class="check"><input type="checkbox" id="consent"> Жоғарыдағы ақпаратпен таныстым және зерттеуге қатысуға келісемін.</label>
+  <div class="actions"><button id="btn-welcome" class="primary" disabled>Әрі қарай</button></div>
+</section>
+
+<section id="s-prep" class="screen card" hidden>
+  <h1>Экранды дайындау</h1>
+  <p>Түстер дұрыс көрінуі үшін бастамас бұрын экранды баптаңыз:</p>
+  <ol>
+    <li><b>Экранды сарғайтатын режимдерді өшіріңіз:</b> Night Shift, True Tone, «Түнгі жарық» (Night Light), «Көзді қорғау» (Eye Comfort), «Оқу режимі».</li>
+    <li><b>Қараңғы режимді</b> (dark mode) өшіріңіз.</li>
+    <li><b>Автоматты жарықтықты өшіріп</b>, экран жарықтығын жоғары, бірақ көзге ыңғайлы деңгейге қойыңыз. Сауалнама кезінде жарықтықты өзгертпеңіз.</li>
+    <li>Экранға күн сәулесі тікелей түспейтін жерде отырыңыз.</li>
+  </ol>
+  <details>
+    <summary>Бұл баптаулар қайда?</summary>
+    <ul>
+      <li><b>iPhone, iPad:</b> Settings (Настройки) → Display &amp; Brightness (Экран и яркость) → Night Shift, True Tone. Автоматты жарықтық: Accessibility (Универсальный доступ) → Display &amp; Text Size (Дисплей и размер текста) → Auto-Brightness (Автояркость).</li>
+      <li><b>Android:</b> Settings (Настройки) → Display (Дисплей / Экран) → Eye comfort, Night light, Reading mode («Комфорт для глаз», «Ночной режим», «Режим чтения») және Adaptive brightness («Адаптивная яркость»).</li>
+      <li><b>Windows:</b> Settings (Параметры) → System (Система) → Display (Дисплей) → Night light («Ночной свет»).</li>
+      <li><b>Mac:</b> System Settings (Системные настройки) → Displays (Дисплеи) → Night Shift, True Tone, Automatically adjust brightness («Автоматически настраивать яркость»).</li>
+    </ul>
+  </details>
+  <form id="prep-form" novalidate>
+    <fieldset>
+      <legend>Night Shift, True Tone немесе көзді қорғау режимін өшірдіңіз бе?</legend>
+      <label><input type="radio" name="display_filters" value="turned_off"> Иә, өшірдім</label>
+      <label><input type="radio" name="display_filters" value="not_on"> Олар қосылмаған еді немесе құрылғымда жоқ</label>
+      <label><input type="radio" name="display_filters" value="could_not"> Өшіре алмадым</label>
+    </fieldset>
+    <fieldset>
+      <legend>Төмендегі әр жолда 6 шаршы бар. Жарықтықты барлық шаршы бір-бірінен ажыратылатындай етіп реттеңіз. Әр жолда неше түрлі шаршыны ажырата аласыз?</legend>
+      <div class="steps" id="steps-dark"></div>
+      <label class="inline">Үстіңгі жол:
+        <select id="grey-dark"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </label>
+      <div class="steps" id="steps-light"></div>
+      <label class="inline">Астыңғы жол:
+        <select id="grey-light"><option value="">—</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </label>
+    </fieldset>
+    <p id="prep-error" class="error" hidden>Барлық сұраққа жауап беріңіз.</p>
+    <div class="actions"><button type="submit" class="primary">Әрі қарай</button></div>
+  </form>
+</section>
+
+<section id="s-about" class="screen card" hidden>
+  <h1>Өзіңіз туралы</h1>
+  <form id="about-form" novalidate>
+    <fieldset>
+      <legend>Жасыңыз</legend>
+      <input type="number" name="age" id="age" min="18" max="99" inputmode="numeric" class="short">
+    </fieldset>
+    <fieldset>
+      <legend>Жынысыңыз</legend>
+      <label><input type="radio" name="gender" value="female"> Әйел</label>
+      <label><input type="radio" name="gender" value="male"> Ер</label>
+      <label><input type="radio" name="gender" value="no_answer"> Көрсеткім келмейді</label>
+    </fieldset>
+    <fieldset>
+      <legend>Ана тіліңіз</legend>
+      <label><input type="radio" name="native_lang" value="kazakh"> Қазақ тілі</label>
+      <label><input type="radio" name="native_lang" value="russian"> Орыс тілі</label>
+      <label><input type="radio" name="native_lang" value="both"> Қазақ және орыс тілдері</label>
+      <label><input type="radio" name="native_lang" value="other"> Басқа тіл</label>
+    </fieldset>
+    <fieldset>
+      <legend>Қазақ тілін қаншалықты жақсы білесіз?</legend>
+      <div class="scale">
+        <label><input type="radio" name="kazakh_level" value="1"><span>1</span></label>
+        <label><input type="radio" name="kazakh_level" value="2"><span>2</span></label>
+        <label><input type="radio" name="kazakh_level" value="3"><span>3</span></label>
+        <label><input type="radio" name="kazakh_level" value="4"><span>4</span></label>
+        <label><input type="radio" name="kazakh_level" value="5"><span>5</span></label>
+      </div>
+      <div class="scale-caption"><span>өте әлсіз</span><span>еркін</span></div>
+    </fieldset>
+    <fieldset>
+      <legend>Орыс тілін қаншалықты жақсы білесіз?</legend>
+      <div class="scale">
+        <label><input type="radio" name="russian_level" value="0"><span>0</span></label>
+        <label><input type="radio" name="russian_level" value="1"><span>1</span></label>
+        <label><input type="radio" name="russian_level" value="2"><span>2</span></label>
+        <label><input type="radio" name="russian_level" value="3"><span>3</span></label>
+        <label><input type="radio" name="russian_level" value="4"><span>4</span></label>
+        <label><input type="radio" name="russian_level" value="5"><span>5</span></label>
+      </div>
+      <div class="scale-caption"><span>мүлдем білмеймін</span><span>еркін</span></div>
+    </fieldset>
+    <fieldset>
+      <legend>Ағылшын тілін қаншалықты жақсы білесіз?</legend>
+      <div class="scale">
+        <label><input type="radio" name="english_level" value="0"><span>0</span></label>
+        <label><input type="radio" name="english_level" value="1"><span>1</span></label>
+        <label><input type="radio" name="english_level" value="2"><span>2</span></label>
+        <label><input type="radio" name="english_level" value="3"><span>3</span></label>
+        <label><input type="radio" name="english_level" value="4"><span>4</span></label>
+        <label><input type="radio" name="english_level" value="5"><span>5</span></label>
+      </div>
+      <div class="scale-caption"><span>мүлдем білмеймін</span><span>еркін</span></div>
+    </fieldset>
+    <fieldset>
+      <legend>Тағы қандай тілдерді білесіз және қаншалықты? <span class="muted">(міндетті емес)</span></legend>
+      <input type="text" name="other_langs" id="other_langs" maxlength="100" autocomplete="off" placeholder="мысалы: түрік — жақсы, қытай — аздап">
+    </fieldset>
+    <fieldset>
+      <legend>Мектепте қай тілде оқыдыңыз?</legend>
+      <label><input type="radio" name="school_lang" value="kazakh"> Қазақ тілінде</label>
+      <label><input type="radio" name="school_lang" value="russian"> Орыс тілінде</label>
+      <label><input type="radio" name="school_lang" value="mixed"> Аралас (қазақ және орыс тілдерінде)</label>
+      <label><input type="radio" name="school_lang" value="other"> Басқа тілде</label>
+    </fieldset>
+    <fieldset>
+      <legend>Ең жоғары білім деңгейіңіз қандай?</legend>
+      <label><input type="radio" name="education" value="school"> Мектеп (орта білім)</label>
+      <label><input type="radio" name="education" value="college"> Колледж (техникалық және кәсіптік білім)</label>
+      <label><input type="radio" name="education" value="student"> Аяқталмаған жоғары білім (бакалавриатта оқып жүрмін)</label>
+      <label><input type="radio" name="education" value="bachelor"> Бакалавр</label>
+      <label><input type="radio" name="education" value="master"> Магистр</label>
+      <label><input type="radio" name="education" value="doctorate"> PhD немесе ғылыми дәреже</label>
+    </fieldset>
+    <fieldset>
+      <legend>Қай облыста немесе қалада өстіңіз? <span class="muted">(міндетті емес)</span></legend>
+      <input type="text" name="region" id="region" maxlength="80" autocomplete="off">
+    </fieldset>
+    <fieldset>
+      <legend>Мамандығыңыз немесе оқуыңыз дизайнмен не өнермен байланысты ма?</legend>
+      <label><input type="radio" name="design_related" value="yes"> Иә</label>
+      <label><input type="radio" name="design_related" value="no"> Жоқ</label>
+    </fieldset>
+    <fieldset>
+      <legend>Түстерді ажыратуда қиындық (дальтонизм) бар ма?</legend>
+      <label><input type="radio" name="color_vision" value="no"> Жоқ</label>
+      <label><input type="radio" name="color_vision" value="yes"> Иә</label>
+      <label><input type="radio" name="color_vision" value="unknown"> Білмеймін</label>
+    </fieldset>
+    <p id="about-error" class="error" hidden></p>
+    <div class="actions"><button type="submit" class="primary">Әрі қарай</button></div>
+  </form>
+</section>
+
+<section id="s-screen" class="screen card" hidden>
+  <h1>Құрылғы және жарық</h1>
+  <form id="screen-form" novalidate>
+    <fieldset>
+      <legend>Сауалнаманы қандай құрылғыдан толтырып жатырсыз?</legend>
+      <label><input type="radio" name="device_reported" value="phone"> Телефон</label>
+      <label><input type="radio" name="device_reported" value="tablet"> Планшет</label>
+      <label><input type="radio" name="device_reported" value="laptop"> Ноутбук</label>
+      <label><input type="radio" name="device_reported" value="desktop"> Компьютер (жеке монитор)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Қазір айналаңыздағы жарық қандай? <span class="muted">(экран жарығын есептемегенде)</span></legend>
+      <label><input type="radio" name="light_level" value="dark"> Қараңғы</label>
+      <label><input type="radio" name="light_level" value="dim"> Күңгірт</label>
+      <label><input type="radio" name="light_level" value="medium"> Орташа</label>
+      <label><input type="radio" name="light_level" value="bright"> Жарық</label>
+      <label><input type="radio" name="light_level" value="very_bright"> Өте жарық (мысалы, күн сәулесі тікелей түсіп тұр)</label>
+    </fieldset>
+    <fieldset>
+      <legend>Жарық негізінен қайдан түседі?</legend>
+      <label><input type="radio" name="light_source" value="daylight"> Терезеден түсетін күн жарығы</label>
+      <label><input type="radio" name="light_source" value="lamp"> Шам (электр жарығы)</label>
+      <label><input type="radio" name="light_source" value="mixed"> Күн жарығы мен шам аралас</label>
+      <label><input type="radio" name="light_source" value="outdoors"> Сыртта отырмын</label>
+      <label><input type="radio" name="light_source" value="none"> Жарық жоқ, тек экран жарығы</label>
+    </fieldset>
+    <fieldset>
+      <legend>Қазір тәуліктің қай уақыты?</legend>
+      <label><input type="radio" name="time_of_day" value="morning"> Таңертең (06:00–12:00)</label>
+      <label><input type="radio" name="time_of_day" value="day"> Күндіз (12:00–17:00)</label>
+      <label><input type="radio" name="time_of_day" value="evening"> Кешке (17:00–22:00)</label>
+      <label><input type="radio" name="time_of_day" value="night"> Түнде (22:00–06:00)</label>
+    </fieldset>
+    <p id="screen-error" class="error" hidden>Барлық сұраққа жауап беріңіз.</p>
+    <div class="actions"><button type="submit" class="primary">Әрі қарай</button></div>
+  </form>
+</section>
+
+<section id="s-instr" class="screen card" hidden>
+  <h1>Нұсқаулық</h1>
+  <ul>
+    <li>Экранда түстер бір-бірден көрсетіледі. Әр түсті қазақ тілінде қалай атайтыныңызды жазыңыз. Бір сөзбен де, бірнеше сөзбен де жазуға болады.</li>
+    <li>Көп ойланбаңыз: ойыңызға бірінші келген атауды жазыңыз.</li>
+    <li>Атауын білмесеңіз немесе таба алмасаңыз, «Білмеймін» батырмасын басыңыз.</li>
+    <li>Жауапты жібергеннен кейін оны өзгерту мүмкін емес.</li>
+  </ul>
+  <div class="actions"><button id="btn-start" class="primary">Бастау</button></div>
+</section>
+
+<section id="s-resume" class="screen card" hidden>
+  <h1>Жалғастыру</h1>
+  <p>Сауалнаманы тоқтаған жерден жалғастырасыз.</p>
+  <div class="actions"><button id="btn-resume" class="primary">Жалғастыру</button></div>
+</section>
+
+<section id="s-trial" class="screen trial" hidden>
+  <div class="progress" aria-hidden="true"><div id="progbar"></div></div>
+  <div class="stage">
+    <div id="patch" class="patch" role="img" aria-label="түс"></div>
+    <div id="catchbox" class="patch catch" hidden>Назар аударыңыз! Бұл — тексеру сұрағы. Төмендегі өріске «алма» сөзін жазыңыз.</div>
+  </div>
+  <div class="answer">
+    <input id="answer" type="text" lang="kk" placeholder="Түстің атауы" maxlength="100"
+           autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next">
+    <div class="row">
+      <button id="btn-dk" class="secondary">Білмеймін</button>
+      <button id="btn-next" class="primary">Келесі</button>
+    </div>
+    <p id="trial-hint" class="hint">&nbsp;</p>
+  </div>
+</section>
+
+<section id="s-sending" class="screen card" hidden>
+  <h1 id="sending-title">Жауаптар жіберілуде…</h1>
+  <p id="sending-error" class="error" hidden>Жауаптарды жіберу мүмкін болмады. Интернет байланысын тексеріп, «Қайта жіберу» батырмасын басыңыз. Бетті жаппаңыз.</p>
+  <div class="actions"><button id="btn-retry" class="primary" hidden>Қайта жіберу</button></div>
+</section>
+
+<section id="s-thanks" class="screen card" hidden>
+  <h1>Рахмет!</h1>
+  <p>Жауаптарыңыз сақталды. Бұл бетті жаба аласыз.</p>
+  <div id="test-download" hidden>
+    <p class="muted">Тестовый режим: скачать то, что записалось бы в таблицу.</p>
+    <div class="actions">
+      <button id="dl-participants" class="secondary">participants.csv</button>
+      <button id="dl-trials" class="secondary">trials.csv</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="config.js?v=7"></script>
+<script src="stimuli.js?v=7"></script>
+<script src="app.js?v=7"></script>
+</body>
+</html>
