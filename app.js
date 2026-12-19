@@ -161,7 +161,7 @@
   }
 
   // ---------- screens before the colors ----------
-  // order: consent -> screen preparation -> about you -> device and light -> instructions
+  // order: consent -> screen preparation -> about you -> device and light -> Ishihara plates -> instructions
   var about = {}, greyDark = '', greyLight = '';
 
   $('n-colors').textContent = CFG.colorsPerLink || MY_IDS.length;
@@ -169,7 +169,7 @@
   if (TEST) $('testbar').hidden = false;
 
   $('consent').addEventListener('change', function () { $('btn-welcome').disabled = !this.checked; });
-  $('btn-welcome').addEventListener('click', function () { show('s-prep'); });
+  $('btn-welcome').addEventListener('click', function () { preloadPlates(); show('s-prep'); });
 
   function checked(f, n) { var el = f.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : null; }
   function firstMissing(f, names) { for (var i = 0; i < names.length; i++) if (checked(f, names[i]) === null) return names[i]; return null; }
@@ -233,8 +233,64 @@
     }
     $('screen-error').hidden = true;
     REQUIRED_SCREEN.forEach(function (n) { about[n] = checked(f, n); });
-    show('s-instr');
+    plateIdx = 0;
+    show('s-ishihara');
+    showPlate();
   });
+
+  // ---------- Ishihara plates: fixed order, one per screen, no feedback ----------
+  var PLATES = [
+    { file: 'ishihara/ishihara-1.png', normal: '12' },   // demonstration plate: everyone reads 12
+    { file: 'ishihara/ishihara-2.png', normal: '8' },    // red-green deficiency reads 3
+    { file: 'ishihara/ishihara-3.png', normal: '74' },   // red-green deficiency reads 21
+    { file: 'ishihara/ishihara-4.png', normal: '45' },   // red-green deficiency sees no number
+    { file: 'ishihara/ishihara-5.png', normal: '42' },   // protan reads 2, deutan reads 4
+  ];
+  var plateIdx = 0, platesLoaded = false;
+  var plateImg = $('ish-img'), plateInput = $('ish-answer');
+  function preloadPlates() {
+    if (platesLoaded) return;
+    platesLoaded = true;
+    PLATES.forEach(function (p) { new Image().src = p.file; });
+  }
+  plateImg.addEventListener('load', function () { plateImg.style.visibility = 'visible'; });
+  function showPlate() {
+    plateImg.style.visibility = 'hidden';          // never show the previous plate under the new number
+    plateImg.src = PLATES[plateIdx].file;
+    if (plateImg.complete && plateImg.naturalWidth) plateImg.style.visibility = 'visible';
+    $('ish-intro').hidden = plateIdx > 0;            // instructions only with the first plate
+    $('ish-count').textContent = (plateIdx + 1) + ' / ' + PLATES.length;
+    plateInput.value = '';
+    $('ish-hint').innerHTML = '&nbsp;';
+    if (!('ontouchstart' in window)) plateInput.focus();
+  }
+  function answerPlate(none) {
+    var digits = plateInput.value.replace(/\D/g, '');
+    if (!none && !digits) {
+      $('ish-hint').textContent = 'Санды жазыңыз немесе «Сан көрінбейді» батырмасын басыңыз.';
+      return;
+    }
+    about['ishihara_' + (plateIdx + 1)] = none ? 'none' : String(parseInt(digits, 10));
+    plateIdx++;
+    if (plateIdx < PLATES.length) { showPlate(); return; }
+    var errors = 0;                                  // plates 2-5; plate 1 is the demonstration plate
+    for (var i = 1; i < PLATES.length; i++) if (about['ishihara_' + (i + 1)] !== PLATES[i].normal) errors++;
+    about.ishihara_errors = errors;
+    show('s-instr');
+  }
+  plateInput.addEventListener('input', function () {
+    var clean = plateInput.value.replace(/\D/g, '');
+    if (clean !== plateInput.value) plateInput.value = clean;
+    if (clean) $('ish-hint').innerHTML = '&nbsp;';
+  });
+  plateInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); answerPlate(false); }
+  });
+  ['ish-next', 'ish-none'].forEach(function (id) {
+    $(id).addEventListener('mousedown', function (e) { e.preventDefault(); });   // keep the phone keyboard open
+  });
+  $('ish-next').addEventListener('click', function () { answerPlate(false); });
+  $('ish-none').addEventListener('click', function () { answerPlate(true); });
 
   function localTime() {
     var d = new Date(), p = function (n) { return (n < 10 ? '0' : '') + n; };

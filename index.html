@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="format-detection" content="telephone=no">
 <title>Түстердің қазақша атаулары</title>
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body class="light">
 
@@ -220,6 +220,25 @@
   </form>
 </section>
 
+<section id="s-ishihara" class="screen card" hidden>
+  <h1>Түсті ажырату сынағы</h1>
+  <div id="ish-intro">
+    <p>Әр суретте түрлі түсті нүктелердің арасында сан жасырылған болуы мүмкін. Көрген саныңызды жазыңыз. Ешқандай сан көрмесеңіз, «Сан көрінбейді» батырмасын басыңыз. Ұзақ қарамаңыз: бір суретке бірнеше секунд жеткілікті.</p>
+    <p class="muted">Бұл — медициналық диагноз емес.</p>
+  </div>
+  <p id="ish-count" class="plate-count">1 / 5</p>
+  <img id="ish-img" class="plate" alt="Түрлі түсті нүктелерден тұратын сурет" width="600" height="560">
+  <div class="answer">
+    <input id="ish-answer" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="Сан"
+           autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="next">
+    <div class="row">
+      <button id="ish-none" class="secondary">Сан көрінбейді</button>
+      <button id="ish-next" class="primary">Келесі</button>
+    </div>
+    <p id="ish-hint" class="hint">&nbsp;</p>
+  </div>
+</section>
+
 <section id="s-instr" class="screen card" hidden>
   <h1>Нұсқаулық</h1>
   <ul>
@@ -274,8 +293,8 @@
 
 </main>
 
-<script src="config.js?v=7"></script>
-<script src="stimuli.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="config.js?v=9"></script>
+<script src="stimuli.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
