@@ -55,8 +55,8 @@
     if (SET !== 1 && SET !== 2) { SET = 1 + randInt(2); save('autoset', SET); }
   }
   var ALL = window.STIMULI || [];
-  var HEX = {};
-  ALL.forEach(function (s) { HEX[s.id] = s.hex; });
+  var RGB = {};                               // id -> "(R, G, B)" as in fuzzy_colors.csv
+  ALL.forEach(function (s) { RGB[s.id] = s.crisp_rgb; });
   var MY_IDS = ALL.filter(function (s) { return s.set === SET; }).map(function (s) { return s.id; });
   var K_STATE = 'state_' + SET, K_DONE = 'done_' + SET;
 
@@ -349,7 +349,7 @@
       patch.hidden = true; catchbox.hidden = false;
     } else {
       catchbox.hidden = true; patch.hidden = false;
-      patch.style.background = HEX[item];
+      patch.style.background = 'rgb' + RGB[item];
       patch.style.visibility = 'visible';
     }
     tFirst = null;
@@ -373,7 +373,7 @@
     busy = true;
     var item = state.order[state.idx];
     enqueue({
-      type: 'trial', trial: state.idx + 1, stim_id: item, hex: item === 'catch' ? '' : HEX[item],
+      type: 'trial', trial: state.idx + 1, stim_id: item, crisp_rgb: item === 'catch' ? '' : RGB[item],
       answer: dontKnow ? '' : ans, dont_know: dontKnow ? 1 : 0,
       rt_first_key_ms: tFirst === null ? '' : Math.round(tFirst),
       rt_submit_ms: Math.round(performance.now() - t0),
