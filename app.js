@@ -322,10 +322,8 @@
   var input = $('answer'), patch = $('patch'), catchbox = $('catchbox'), hint = $('trial-hint');
   var t0 = 0, tFirst = null, busy = false;
 
-  ['btn-next', 'btn-dk'].forEach(function (id) {
-    // keep focus (and the phone keyboard) in the answer field when a button is pressed
-    $(id).addEventListener('mousedown', function (e) { e.preventDefault(); });
-  });
+  // keep focus (and the phone keyboard) in the answer field when the button is pressed
+  $('btn-next').addEventListener('mousedown', function (e) { e.preventDefault(); });
 
   function onInput() {
     if (tFirst === null && input.value.length) tFirst = performance.now() - t0;
@@ -333,10 +331,9 @@
   }
   input.addEventListener('input', onInput);
   input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submit(false); }
+    if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); submit(); }
   });
-  $('btn-next').addEventListener('click', function () { submit(false); });
-  $('btn-dk').addEventListener('click', function () { submit(true); });
+  $('btn-next').addEventListener('click', submit);
 
   function beginTrials() {
     show('s-trial');
@@ -367,18 +364,21 @@
     if (!('ontouchstart' in window)) input.focus();   // on phones focus only after a tap
   }
 
-  function submit(dontKnow) {
+  // every color needs an answer: at least two letters of any alphabet, not only dots, dashes or digits
+  function isAnswer(s) { return s.replace(/[\s\d.,!?…\-–—_=+*()\/\\"'«»:;]/g, '').length >= 2; }
+
+  function submit() {
     if (busy) return;
     var ans = input.value.trim();
-    if (!dontKnow && !ans) {
-      hint.textContent = 'Түстің атауын жазыңыз немесе «Білмеймін» батырмасын басыңыз.';
+    if (!isAnswer(ans)) {
+      hint.textContent = 'Түстің атауын жазыңыз.';
       return;
     }
     busy = true;
     var item = state.order[state.idx];
     enqueue({
       type: 'trial', trial: state.idx + 1, stim_id: item, crisp_rgb: item === 'catch' ? '' : RGB[item],
-      answer: dontKnow ? '' : ans, dont_know: dontKnow ? 1 : 0,
+      answer: ans, dont_know: 0,                // the "don't know" button was removed; the column stays in the sheet
       rt_first_key_ms: tFirst === null ? '' : Math.round(tFirst),
       rt_submit_ms: Math.round(performance.now() - t0),
     });
