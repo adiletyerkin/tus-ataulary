@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="format-detection" content="telephone=no">
 <title>Түстердің қазақша атаулары</title>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body class="light">
 
@@ -147,13 +147,6 @@
       <input type="text" name="other_langs" id="other_langs" maxlength="100" autocomplete="off" placeholder="мысалы: түрік — жақсы, қытай — аздап">
     </fieldset>
     <fieldset>
-      <legend>Мектепте қай тілде оқыдыңыз?</legend>
-      <label><input type="radio" name="school_lang" value="kazakh"> Қазақ тілінде</label>
-      <label><input type="radio" name="school_lang" value="russian"> Орыс тілінде</label>
-      <label><input type="radio" name="school_lang" value="mixed"> Аралас (қазақ және орыс тілдерінде)</label>
-      <label><input type="radio" name="school_lang" value="other"> Басқа тілде</label>
-    </fieldset>
-    <fieldset>
       <legend>Ең жоғары білім деңгейіңіз қандай?</legend>
       <label><input type="radio" name="education" value="school"> Мектеп (орта білім)</label>
       <label><input type="radio" name="education" value="college"> Колледж (техникалық және кәсіптік білім)</label>
@@ -163,8 +156,31 @@
       <label><input type="radio" name="education" value="doctorate"> PhD немесе ғылыми дәреже</label>
     </fieldset>
     <fieldset>
-      <legend>Қай облыста немесе қалада өстіңіз? <span class="muted">(міндетті емес)</span></legend>
-      <input type="text" name="region" id="region" maxlength="80" autocomplete="off">
+      <legend>Қай облыста немесе қалада өстіңіз?</legend>
+      <select name="region" id="region" autocomplete="off">
+        <option value="">Таңдаңыз</option>
+        <option>Астана қаласы</option>
+        <option>Алматы қаласы</option>
+        <option>Шымкент қаласы</option>
+        <option>Алматы облысы</option>
+        <option>Ақтөбе облысы</option>
+        <option>Атырау облысы</option>
+        <option>Ақмола облысы</option>
+        <option>Батыс Қазақстан облысы</option>
+        <option>Шығыс Қазақстан облысы</option>
+        <option>Жамбыл облысы</option>
+        <option>Қарағанды облысы</option>
+        <option>Қостанай облысы</option>
+        <option>Қызылорда облысы</option>
+        <option>Маңғыстау облысы</option>
+        <option>Солтүстік Қазақстан облысы</option>
+        <option>Павлодар облысы</option>
+        <option>Түркістан облысы</option>
+        <option>Абай облысы</option>
+        <option>Жетісу облысы</option>
+        <option>Ұлытау облысы</option>
+        <option>Басқа (Қазақстаннан тыс)</option>
+      </select>
     </fieldset>
     <fieldset>
       <legend>Мамандығыңыз немесе оқуыңыз дизайнмен не өнермен байланысты ма?</legend>
@@ -210,10 +226,10 @@
     </fieldset>
     <fieldset>
       <legend>Қазір тәуліктің қай уақыты?</legend>
-      <label><input type="radio" name="time_of_day" value="morning"> Таңертең (06:00–12:00)</label>
-      <label><input type="radio" name="time_of_day" value="day"> Күндіз (12:00–17:00)</label>
-      <label><input type="radio" name="time_of_day" value="evening"> Кешке (17:00–22:00)</label>
-      <label><input type="radio" name="time_of_day" value="night"> Түнде (22:00–06:00)</label>
+      <label><input type="radio" name="time_of_day" value="morning"> Таңғы уақыт (06:00–12:00)</label>
+      <label><input type="radio" name="time_of_day" value="day"> Күндізгі уақыт (12:00–17:00)</label>
+      <label><input type="radio" name="time_of_day" value="evening"> Кешкі уақыт (17:00–22:00)</label>
+      <label><input type="radio" name="time_of_day" value="night"> Түнгі уақыт (22:00–06:00)</label>
     </fieldset>
     <p id="screen-error" class="error" hidden>Барлық сұраққа жауап беріңіз.</p>
     <div class="actions"><button type="submit" class="primary">Әрі қарай</button></div>
@@ -293,8 +309,8 @@
 
 </main>
 
-<script src="config.js?v=10"></script>
-<script src="stimuli.js?v=10"></script>
-<script src="app.js?v=10"></script>
+<script src="config.js?v=11"></script>
+<script src="stimuli.js?v=11"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

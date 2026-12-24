@@ -171,7 +171,12 @@
   $('consent').addEventListener('change', function () { $('btn-welcome').disabled = !this.checked; });
   $('btn-welcome').addEventListener('click', function () { preloadPlates(); show('s-prep'); });
 
-  function checked(f, n) { var el = f.querySelector('input[name="' + n + '"]:checked'); return el ? el.value : null; }
+  function checked(f, n) {                    // answer of a radio group or a drop-down list, null if none
+    var sel = f.querySelector('select[name="' + n + '"]');
+    if (sel) return sel.value || null;
+    var el = f.querySelector('input[name="' + n + '"]:checked');
+    return el ? el.value : null;
+  }
   function firstMissing(f, names) { for (var i = 0; i < names.length; i++) if (checked(f, names[i]) === null) return names[i]; return null; }
   function scrollToField(el) { el.closest('fieldset').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
 
@@ -196,8 +201,8 @@
     show('s-about');
   });
 
-  var REQUIRED = ['gender', 'native_lang', 'kazakh_level', 'russian_level', 'english_level', 'school_lang',
-    'education', 'design_related', 'color_vision'];
+  var REQUIRED = ['gender', 'native_lang', 'kazakh_level', 'russian_level', 'english_level',
+    'education', 'region', 'design_related', 'color_vision'];
   var REQUIRED_SCREEN = ['device_reported', 'light_level', 'light_source', 'time_of_day'];
   $('about-form').addEventListener('submit', function (e) {
     e.preventDefault();
@@ -211,12 +216,11 @@
     if (miss) {
       err.textContent = 'Барлық сұраққа жауап беріңіз.';
       err.hidden = false;
-      scrollToField(f.querySelector('input[name="' + miss + '"]'));
+      scrollToField(f.querySelector('[name="' + miss + '"]'));
       return;
     }
     err.hidden = true;
     about.age = age;
-    about.region = f.region.value.trim();
     about.other_langs = f.other_langs.value.trim();
     REQUIRED.forEach(function (n) { about[n] = checked(f, n); });
     show('s-screen');
